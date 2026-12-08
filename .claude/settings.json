@@ -1,0 +1,14 @@
+{
+  "extraKnownMarketplaces": {
+    "constellation-skills": {
+      "source": {
+        "source": "git",
+        "url": "https://github.com/Planet-B2B/constellation-skills.git",
+        "ref": "constellation@0.5.1"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "constellation@constellation-skills": true
+  }
+}

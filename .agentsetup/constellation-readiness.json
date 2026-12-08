@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "kit": {
+    "version": 2,
+    "treeDigest": "sha256:eeab4e61c80322962d5f111faf9891ca0a1b5afa9c0dd97a083261ebf2d879c7"
+  },
+  "assessedOn": "2026-12-08",
+  "previous": "2026-12-08",
+  "phase": "re-run",
+  "repository": "Enrico724/charge_points",
+  "organisation": "EM",
+  "checks": [
+    {
+      "id": "mcp-reachable",
+      "status": "pass",
+      "evidence": ["list_organisations answered with 1 organisation"]
+    },
+    {
+      "id": "organisation-established",
+      "status": "pass",
+      "evidence": ["EM: the only membership, marked default; no DEGRADED or INCOMPLETE warning"]
+    },
+    {
+      "id": "task-claim-path",
+      "status": "pass",
+      "evidence": [
+        "get_workspace_context, Claiming a task: Agent users in this org lists 13 (claude-catalog-developer, claude-directory-developer, claude-infra-developer, claude-memory-curator, claude-platform-developer, claude-post-impl-reviewer, claude-project-tracker-developer, claude-pt-coordinator, claude-spec-author, claude-spec-reviewer, claude-wiki-developer, codex, cursor)",
+        "Claim rule: claim with the agent user for the agent's class, with \"me\" and a claim comment as the fallback"
+      ]
+    },
+    {
+      "id": "repository-connected",
+      "status": "pass",
+      "evidence": [
+        "get_github_mapping Enrico724/charge_points: Integration state: ACTIVE",
+        "Capability inboundPr: on",
+        "Merge closes tasks: yes"
+      ]
+    },
+    {
+      "id": "project-mapped",
+      "status": "pass",
+      "evidence": ["(repository root): charge_points (CP), matched by the integration's default"]
+    },
+    {
+      "id": "agents-md",
+      "status": "pass",
+      "evidence": ["AGENTS.md line 114: team-defaults page", "AGENTS.md line 120: .constellation/skill-pack.json"]
+    },
+    {
+      "id": "harness-files-defer",
+      "status": "pass",
+      "evidence": ["CLAUDE.md imports AGENTS.md with the line @AGENTS.md; no .cursor/rules/ and no .cursorrules"]
+    },
+    {
+      "id": "skill-pack-pinned",
+      "status": "pass",
+      "evidence": [
+        "check-pin.mjs pin-present: pass (.constellation/skill-pack.json)",
+        "check-pin.mjs pin-valid: pass (constellation@0.5.1)",
+        "check-pin.mjs pin-current: pass (pinned 0.5.1, latest 0.5.1)",
+        "check-pin.mjs pin-release-tagged: pass (constellation@0.5.1 is ac22afe3fbe5fec2fa48274378e37e4334ec7f52)",
+        "check-pin.mjs install-matches-pin: pass (sha256:445b44763d033a8e3fd98d9a07babd33532be38a856a723e7dae6f36b369fadc)",
+        "Checked for Claude Code only, the team's one coding agent."
+      ]
+    },
+    {
+      "id": "team-defaults-page",
+      "status": "pass",
+      "evidence": ["get_page team-defaults in the default wiki space: slug team-defaults, title Team defaults"]
+    },
+    {
+      "id": "task-issue-rule",
+      "status": "pass",
+      "evidence": [
+        "installed pinned pack constellation 0.5.1, skills/task-lifecycle/SKILL.md line 14: section Tasks, not issues",
+        "page team-defaults, heading 2. Tasks and issues"
+      ]
+    },
+    {
+      "id": "origin-head",
+      "status": "pass",
+      "evidence": ["git symbolic-ref refs/remotes/origin/HEAD: refs/remotes/origin/main", "git ls-remote --symref origin HEAD: refs/heads/main"]
+    }
+  ]
+}

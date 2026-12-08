@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "kit": {
+    "version": 2,
+    "treeDigest": "sha256:eeab4e61c80322962d5f111faf9891ca0a1b5afa9c0dd97a083261ebf2d879c7"
+  },
+  "assessedOn": "2026-12-08",
+  "dimensions": [
+    {
+      "id": "context-discovery",
+      "score": 1,
+      "evidence": [
+        "README.md",
+        "example/charge_points_example.dart"
+      ],
+      "confidence": "high",
+      "risk": "An agent has no guidance file to start from: it infers conventions from 22 files and a README that is mostly the package template, and nothing tells it what must not change in a published API.",
+      "target": 2,
+      "owner": "Enrico Moschella",
+      "nextAction": "Add AGENTS.md with a CLAUDE.md adapter and a constitution holding the agreed invariants."
+    },
+    {
+      "id": "dev-environment",
+      "score": 1,
+      "evidence": [
+        "pubspec.yaml",
+        ".gitignore",
+        "analysis_options.yaml"
+      ],
+      "confidence": "medium",
+      "risk": "Setup is the Dart default and written nowhere; the SDK constraint is ^3.0.6 with no lockfile (by library convention), and the Dart SDK is not installed on this machine, so no check could be run during this assessment.",
+      "target": 2,
+      "owner": "Enrico Moschella",
+      "nextAction": "Write the setup and check commands (dart pub get, format, analyze, test) into AGENTS.md and install the Dart SDK where the agent runs."
+    },
+    {
+      "id": "work-specification",
+      "score": 0,
+      "evidence": [],
+      "confidence": "high",
+      "risk": "No issues, issue templates, specs or acceptance criteria exist, so an agent has nothing to work from and nothing to be checked against.",
+      "target": 2,
+      "owner": "Enrico Moschella",
+      "nextAction": "Track work as tasks with acceptance criteria in one tracker and add the spec template and the spec-authoring skill."
+    },
+    {
+      "id": "tool-access",
+      "score": 1,
+      "evidence": [
+        "https://github.com/Enrico724/charge_points",
+        "Constellation connector https://mcp.planetb2b.com/api/mcp: list_organisations answered with 1 organisation; list_projects answered with 0 projects",
+        "get_github_mapping Enrico724/charge_points: no mapping"
+      ],
+      "confidence": "high",
+      "risk": "GitHub and Constellation are both reachable, with the operator's own sign-ins, but the repository has no project and no GitHub App mapping, so nothing ties a change to a work item or closes one on merge.",
+      "target": 2,
+      "owner": "Enrico Moschella",
+      "nextAction": "Create the Constellation project, connect the repository through the Constellation GitHub App, and name the tracker and connector in AGENTS.md."
+    },
+    {
+      "id": "security-boundaries",
+      "score": 1,
+      "evidence": [
+        "lib/src/api/client.dart",
+        "test/charge_points_test.dart",
+        "Phase 0A approval record (kept outside the repository)"
+      ],
+      "confidence": "medium",
+      "risk": "The boundaries are written only in the Phase 0A record outside the repository; inside it nothing states them, there is no secret scanning in CI, and the agent acts with the operator's own GitHub and Constellation sign-ins (an accepted risk in 0A).",
+      "target": 2,
+      "owner": "Enrico Moschella",
+      "nextAction": "State the safety rules in AGENTS.md and the API-key rule in the constitution; turn on GitHub secret scanning and push protection for the repository."
+    },
+    {
+      "id": "testing",
+      "score": 1,
+      "evidence": [
+        "test/charge_points_test.dart",
+        "analysis_options.yaml",
+        "lib/src/model/connection_info.dart"
+      ],
+      "confidence": "medium",
+      "risk": "The only test calls the live Open Charge Map API with a placeholder key and asserts nothing, no CI runs it, and lib/src/model/connection_info.dart line 68 compares against an undefined name `nul`, which should stop the package compiling at HEAD (not confirmed: no Dart SDK here). An agent's change cannot be verified.",
+      "target": 2,
+      "owner": "Enrico Moschella",
+      "nextAction": "Fix the line 68 error, add offline tests that parse recorded JSON through a mocked http client, and run format, analyze and test in CI."
+    },
+    {
+      "id": "review-governance",
+      "score": 1,
+      "evidence": [
+        "https://github.com/Enrico724/charge_points/pull/1",
+        "GitHub API: branch main not protected; no rulesets; merge, squash and rebase all allowed"
+      ],
+      "confidence": "high",
+      "risk": "main is unprotected and takes direct pushes, there is no CI, no CODEOWNERS and no pull-request template; the one pull request merged is the one that introduced the line 68 error.",
+      "target": 2,
+      "owner": "Enrico Moschella",
+      "nextAction": "Protect main (pull request and green CI required), pick one merge method, and write the merge rule into AGENTS.md: a person merges."
+    },
+    {
+      "id": "knowledge",
+      "score": 0,
+      "evidence": [],
+      "confidence": "high",
+      "risk": "Nothing records decisions or review corrections, so each session relearns the same things; the organisation has no team-defaults page either.",
+      "target": 2,
+      "owner": "Enrico Moschella",
+      "nextAction": "Add the lessons log and its rule in AGENTS.md; create the team-defaults page in Constellation."
+    },
+    {
+      "id": "observability",
+      "score": 0,
+      "evidence": [],
+      "confidence": "high",
+      "risk": "No record of agent runs and no baseline numbers, so there is no way to tell whether agentic work helps or harms.",
+      "target": 1,
+      "owner": "Enrico Moschella",
+      "nextAction": "Record the Phase 0C baseline and keep a session summary on each Constellation task."
+    },
+    {
+      "id": "resilience",
+      "score": 1,
+      "evidence": [
+        "pubspec.yaml",
+        "CHANGELOG.md"
+      ],
+      "confidence": "medium",
+      "risk": "Releases to pub.dev are manual with no git tags and no written procedure, and a published version cannot be deleted, only retracted; the kill switch is written only in the Phase 0A record.",
+      "target": 2,
+      "owner": "Enrico Moschella",
+      "nextAction": "Write the release steps (version bump, changelog, tag, publish by a person, retract to roll back) and the kill switch into AGENTS.md."
+    }
+  ],
+  "facts": {
+    "stack": [
+      "Dart package (library) for pub.dev, SDK ^3.0.6, version 1.0.1",
+      "Runtime dependency: http ^1.1.0; dev dependencies: lints ^2.0.0, test ^1.21.0",
+      "Single package: lib/charge_points.dart exports lib/src/charge_points_base.dart, which exports lib/src/api/client.dart and lib/src/model/*.dart (9 model files)",
+      "Client for the Open Charge Map v3 API (api.openchargemap.io/v3/poi), authenticated by an X-API-Key header",
+      "Static analysis: package:lints/recommended.yaml; tests: package:test, one file",
+      "No Makefile, containers, seed data or scripts; run locally with dart pub get"
+    ],
+    "existingGuidance": [
+      "README.md"
+    ],
+    "invariants": [
+      "The public API is exactly what lib/charge_points.dart exports. Everything under lib/src/ is private and reaches users only through that export chain.",
+      "The package is published on pub.dev and follows semantic versioning: no exported class, field or signature is removed or changed incompatibly without a major version, and pubspec.yaml's version and CHANGELOG.md change together.",
+      "The package stays pure Dart: no Flutter dependency and no platform-only library (dart:io, dart:html) in lib/, so it runs on every Dart platform. A new runtime dependency needs a person's approval.",
+      "The Open Charge Map API key is supplied by the caller. It is never hard-coded, committed, logged or printed, and it is sent only in the X-API-Key header to the Open Charge Map host.",
+      "All network access goes through lib/src/api/ (the client, with hosts and paths in Endpoint). Model classes do no I/O.",
+      "Model classes mirror the Open Charge Map v3 schema, with the JSON keys the API uses. A field the API may omit or null is nullable in Dart, and parsing a response that lacks it never throws.",
+      "Tests never need a real API key or the live network: they run against recorded JSON and a mocked HTTP client. (The current test breaks this rule.)",
+      "dart format, dart analyze with the lints in analysis_options.yaml, and dart test all pass before a change is handed over or merged."
+    ],
+    "ci": "None. .github/ holds only FUNDING.yml; there are no workflows.",
+    "tracker": "None in use: GitHub Issues is enabled and empty. Constellation is connected (organisation EM) with no project yet.",
+    "reviewTooling": "GitHub pull requests, used once (PR #1, external contributor). No automated reviewer, no static analysis service, no CODEOWNERS.",
+    "branchingModel": "Trunk: one branch, main (origin/HEAD), unprotected, direct pushes; no tags and no release branches. Pull requests target main."
+  },
+  "readiness": {
+    "proposed": "local-implementation",
+    "approved": {
+      "level": "local-implementation",
+      "approver": "Enrico Moschella",
+      "approvedOn": "2026-12-08",
+      "rationale": "Security, testing, review governance and rollback are all at 1; PR creation needs 2 on each. I push and open pull requests myself."
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "recordedOn": "2026-12-08",
+  "window": "The whole history: 14 commits, the last on 2023-11-12",
+  "metrics": [
+    { "name": "cycleTime", "taskClass": "all", "value": null, "unit": "days", "source": "operator", "note": "Solo hobby project, never measured." },
+    { "name": "reviewRounds", "taskClass": "all", "value": null, "unit": "rounds per pull request", "source": "operator", "note": "One pull request ever." },
+    { "name": "reworkRate", "taskClass": "all", "value": null, "unit": "percent", "source": "operator", "note": "Never measured." },
+    { "name": "revertRate", "taskClass": "all", "value": null, "unit": "percent", "source": "operator", "note": "None known." },
+    { "name": "incidentCount", "taskClass": "all", "value": null, "unit": "incidents", "source": "operator", "note": "Never tracked." },
+    { "name": "deliveryCadence", "taskClass": "all", "value": null, "unit": "releases per month", "source": "operator", "note": "Inactive since 2023-11-12." }
+  ]
+}
