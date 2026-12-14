@@ -1,0 +1,247 @@
+[
+  {
+    "DataProvider": {
+      "WebsiteURL": "https://openchargemap.org",
+      "Comments": null,
+      "DataProviderStatusType": {
+        "IsProviderEnabled": true,
+        "ID": 1,
+        "Title": "Manual Data Entry"
+      },
+      "IsRestrictedEdit": false,
+      "IsOpenDataLicensed": true,
+      "IsApprovedImport": true,
+      "License": "Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "DateLastImported": null,
+      "ID": 1,
+      "Title": "Open Charge Map Contributors"
+    },
+    "OperatorInfo": {
+      "WebsiteURL": "https://example.com",
+      "Comments": null,
+      "PhonePrimaryContact": null,
+      "PhoneSecondaryContact": null,
+      "IsPrivateIndividual": false,
+      "AddressInfo": null,
+      "BookingURL": null,
+      "ContactEmail": null,
+      "FaultReportEmail": null,
+      "IsRestrictedEdit": false,
+      "ID": 9001,
+      "Title": "Example Charging Network"
+    },
+    "UsageType": {
+      "IsPayAtLocation": true,
+      "IsMembershipRequired": false,
+      "IsAccessKeyRequired": false,
+      "ID": 5,
+      "Title": "Public - Pay At Location"
+    },
+    "StatusType": {
+      "IsOperational": true,
+      "IsUserSelectable": true,
+      "ID": 50,
+      "Title": "Operational"
+    },
+    "SubmissionStatus": {
+      "IsLive": true,
+      "ID": 200,
+      "Title": "Submission Published"
+    },
+    "UserComments": [
+      {
+        "ID": 3001,
+        "ChargePointID": 100001,
+        "CommentTypeID": 10,
+        "CommentType": {
+          "ID": 10,
+          "Title": "General Comment"
+        },
+        "UserName": "example-user",
+        "Comment": "Worked fine.",
+        "RelatedURL": null,
+        "DateCreated": "2024-03-02T09:15:00Z",
+        "User": {
+          "ID": 7,
+          "Username": "example-user",
+          "ReputationPoints": 12,
+          "ProfileImageURL": null
+        },
+        "CheckinStatusTypeID": 10,
+        "CheckinStatusType": {
+          "IsPositive": true,
+          "IsAutomatedCheckin": false,
+          "ID": 10,
+          "Title": "Charged Successfully"
+        }
+      }
+    ],
+    "PercentageSimilarity": null,
+    "MediaItems": [
+      {
+        "ID": 501,
+        "ChargePointID": 100001,
+        "ItemURL": "https://example.com/media/501.jpg",
+        "ItemThumbnailURL": "https://example.com/media/501.thmb.jpg",
+        "Comment": "Front view",
+        "IsEnabled": true,
+        "IsVideo": false,
+        "IsFeaturedItem": false,
+        "IsExternalResource": false,
+        "MetadataValue": null,
+        "User": {
+          "ID": 7,
+          "Username": "example-user",
+          "ReputationPoints": 12,
+          "ProfileImageURL": null
+        },
+        "DateCreated": "2024-03-02T09:20:00Z"
+      }
+    ],
+    "IsRecentlyVerified": true,
+    "DateLastVerified": "2024-03-02T09:15:00Z",
+    "ID": 100001,
+    "UUID": "00000000-0000-4000-8000-000000000001",
+    "ParentChargePointID": null,
+    "DataProviderID": 1,
+    "DataProvidersReference": null,
+    "OperatorID": 9001,
+    "OperatorsReference": "SITE-1",
+    "UsageTypeID": 5,
+    "UsageCost": "0.45 EUR/kWh",
+    "AddressInfo": {
+      "ID": 200001,
+      "Title": "Example Car Park",
+      "AddressLine1": "Via Esempio 1",
+      "AddressLine2": null,
+      "Town": "Roma",
+      "StateOrProvince": "Lazio",
+      "Postcode": "00100",
+      "CountryID": 112,
+      "Country": {
+        "ISOCode": "IT",
+        "ContinentCode": "EU",
+        "ID": 112,
+        "Title": "Italy"
+      },
+      "Latitude": 41.9028,
+      "Longitude": 12.4964,
+      "ContactTelephone1": null,
+      "ContactTelephone2": null,
+      "ContactEmail": null,
+      "AccessComments": null,
+      "RelatedURL": null,
+      "Distance": null,
+      "DistanceUnit": 0
+    },
+    "Connections": [
+      {
+        "ID": 400001,
+        "ConnectionTypeID": 25,
+        "ConnectionType": {
+          "FormalName": "IEC 62196-2 Type 2",
+          "IsDiscontinued": false,
+          "IsObsolete": false,
+          "ID": 25,
+          "Title": "Type 2 (Socket Only)"
+        },
+        "Reference": null,
+        "StatusTypeID": 50,
+        "StatusType": {
+          "IsOperational": true,
+          "IsUserSelectable": true,
+          "ID": 50,
+          "Title": "Operational"
+        },
+        "LevelID": 2,
+        "Level": {
+          "Comments": "Over 2 kW, usually non-domestic socket type",
+          "IsFastChargeCapable": false,
+          "ID": 2,
+          "Title": "Level 2 : Medium (Over 2kW)"
+        },
+        "Amps": 32,
+        "Voltage": 400,
+        "PowerKW": 22,
+        "CurrentTypeID": 20,
+        "CurrentType": {
+          "Description": "Alternating Current - Three Phase",
+          "ID": 20,
+          "Title": "AC (Three-Phase)"
+        },
+        "Quantity": 2,
+        "Comments": null
+      },
+      {
+        "ID": 400002,
+        "ConnectionTypeID": 25,
+        "ConnectionType": {
+          "FormalName": "IEC 62196-2 Type 2",
+          "IsDiscontinued": false,
+          "IsObsolete": false,
+          "ID": 25,
+          "Title": "Type 2 (Socket Only)"
+        },
+        "PowerKW": 7.4
+      },
+      {
+        "ID": 400003,
+        "ConnectionTypeID": 0,
+        "ConnectionType": {
+          "ID": 0,
+          "Title": "Unknown"
+        }
+      }
+    ],
+    "NumberOfPoints": 2,
+    "GeneralComments": null,
+    "DatePlanned": null,
+    "DateLastConfirmed": null,
+    "StatusTypeID": 50,
+    "DateLastStatusUpdate": "2024-03-02T09:15:00Z",
+    "MetadataValues": null,
+    "DataQualityLevel": 1,
+    "DateCreated": "2023-11-20T14:00:00Z",
+    "SubmissionStatusTypeID": 200
+  },
+  {
+    "DataProvider": {
+      "WebsiteURL": "https://openchargemap.org",
+      "DataProviderStatusType": {
+        "IsProviderEnabled": true,
+        "ID": 1,
+        "Title": "Manual Data Entry"
+      },
+      "IsRestrictedEdit": false,
+      "IsOpenDataLicensed": true,
+      "ID": 1,
+      "Title": "Open Charge Map Contributors"
+    },
+    "SubmissionStatus": {
+      "IsLive": true,
+      "ID": 200,
+      "Title": "Submission Published"
+    },
+    "IsRecentlyVerified": false,
+    "DateLastVerified": "2022-06-01T00:00:00Z",
+    "ID": 100002,
+    "UUID": "00000000-0000-4000-8000-000000000002",
+    "DataProviderID": 1,
+    "AddressInfo": {
+      "ID": 200002,
+      "Title": "Example Roadside Charger",
+      "CountryID": 112,
+      "Country": {
+        "ISOCode": "IT",
+        "ContinentCode": "EU",
+        "ID": 112,
+        "Title": "Italy"
+      },
+      "Latitude": 45.4642,
+      "Longitude": 9.19,
+      "DistanceUnit": 0
+    },
+    "DateLastStatusUpdate": "2022-06-01T00:00:00Z",
+    "DateCreated": "2022-05-30T08:30:00Z"
+  }
+]

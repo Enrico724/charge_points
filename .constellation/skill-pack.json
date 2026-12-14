@@ -1,6 +1,6 @@
 {
   "pack": "constellation",
-  "version": "0.5.1",
-  "commit": "ac22afe3fbe5fec2fa48274378e37e4334ec7f52",
-  "treeDigest": "sha256:445b44763d033a8e3fd98d9a07babd33532be38a856a723e7dae6f36b369fadc"
+  "version": "0.8.1",
+  "commit": "802b87385e5e5cfb67925a7ad46ebaffb26dec9f",
+  "treeDigest": "sha256:5d54e5175228b1b566b256b845e8d6717780ed20299179842f787bb0ca88f25d"
 }
