@@ -15,3 +15,12 @@
   successful JSON list (a rejected key, for example). Before, the caller got a
   `FormatException` or a `TypeError` from parsing the error text.
 - Tests run offline against a mocked HTTP client.
+
+## 1.1.1
+
+- Five fields that were always `null` are now filled, because the models read
+  the JSON keys Open Charge Map sends: `POI.statusTypeId` (`StatusTypeID`),
+  `POI.submissionStatusTypeId` (`SubmissionStatusTypeID`),
+  `SubmissionStatus.isLive` (`IsLive`), `DataProviderStatusType.description`
+  (`Title`) and `UserComment.userCommentType` (`CommentType`). No class, field
+  or type changes.
