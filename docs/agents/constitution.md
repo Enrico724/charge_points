@@ -47,6 +47,4 @@ is no exception path inside a pull request.
 An exception to a rule is a decision too: record which rule, where, why, and
 until when, and list it here.
 
-- Rule 7, `test/charge_points_test.dart`: the test predates the rule and calls
-  the live API with a placeholder key. Until it is replaced by an offline
-  test.
+- (none)

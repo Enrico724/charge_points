@@ -1,5 +1,6 @@
 // Export client
 export 'api/client.dart';
+export 'api/charge_points_exception.dart';
 // Export model
 export 'model/poi.dart';
 export 'model/data_provider.dart';
