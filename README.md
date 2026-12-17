@@ -23,11 +23,23 @@ You need the api key. Obtain one from: https://openchargemap.org/site/profile/ap
 
 ## Usage
 
-You can find an example on `/example` folder. 
+Pass your Open Charge Map API key to this function to look up charging points
+in a small area of Rome:
 
 ```dart
-const like = ChargePointsClient('<your-key>');
+import 'package:charge_points/charge_points.dart';
+
+Future<List<POI>> findChargingPoints(String apiKey) {
+  final client = ChargePointsClient(apiKey);
+  final bounds = BoundingBox(
+    Corner(41.91, 12.48),
+    Corner(41.89, 12.50),
+  );
+  return client.retrievePoiList(bounds, 'IT', ['IT']);
+}
 ```
+
+You can also find an example in the `/example` folder.
 
 ## Additional information
 
