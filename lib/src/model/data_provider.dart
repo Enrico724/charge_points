@@ -11,7 +11,7 @@ class DataProviderStatusType {
   DataProviderStatusType.fromJson(Map json)
       : isProviderEnabled = json['IsProviderEnabled'],
         id = json['ID'],
-        description = json['description'];
+        description = json['Title'];
 }
 
 class DataProvider {

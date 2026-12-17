@@ -120,12 +120,12 @@ class POI {
         dateLastConfirmed = json['DateLastConfirmed'] == null
             ? null
             : DateTime.parse(json['DateLastConfirmed']),
-        statusTypeId = json['StatusTypeId'],
+        statusTypeId = json['StatusTypeID'],
         dateLastStatusUpdate = DateTime.parse(json['DateLastStatusUpdate']),
         metadataValues = json['MetadataValues'],
         dataQualityLevel = json['DataQualityLevel'],
         dateCreated = DateTime.parse(json['DateCreated']),
-        submissionStatusTypeId = json['SubmissionStatusTypeId'],
+        submissionStatusTypeId = json['SubmissionStatusTypeID'],
         dataProvider = DataProvider.fromJson(json['DataProvider']),
         operatorInfo = json['OperatorInfo'] == null
             ? null
@@ -176,5 +176,5 @@ class SubmissionStatus {
   SubmissionStatus.fromJson(Map json)
       : id = json['ID'],
         title = json['Title'],
-        isLive = json['isLive'];
+        isLive = json['IsLive'];
 }

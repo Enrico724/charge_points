@@ -48,9 +48,9 @@ class UserComment {
       : id = json['ID'],
         chargePointId = json['ChargePointID'],
         commentTypeId = json['CommentTypeID'],
-        userCommentType = json['UserCommentType'] == null
+        userCommentType = json['CommentType'] == null
             ? null
-            : UserCommentType.fromJson(json['UserCommentType']),
+            : UserCommentType.fromJson(json['CommentType']),
         userName = json['UserName'],
         comment = json['Comment'],
         relatedUrl = json['RelatedURL'],

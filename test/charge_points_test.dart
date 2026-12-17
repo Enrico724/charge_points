@@ -97,6 +97,22 @@ void main() {
       expect(connection.currentType?.title, 'AC (Three-Phase)');
     });
 
+    test('reads the keys Open Charge Map sends (CP-3)', () async {
+      final pois = await retrieve(clientAnswering(poiListFixture(), 200));
+
+      final poi = pois.first;
+      expect(poi.statusTypeId, 50);
+      expect(poi.submissionStatusTypeId, 200);
+      expect(poi.submissionStatus.isLive, isTrue);
+      expect(
+        poi.dataProvider.dataProviderStatusType.description,
+        'Manual Data Entry',
+      );
+      final commentType = poi.userComments.single.userCommentType;
+      expect(commentType?.id, 10);
+      expect(commentType?.title, 'General Comment');
+    });
+
     test('parses a POI that has only the required fields', () async {
       final pois = await retrieve(clientAnswering(poiListFixture(), 200));
 
@@ -109,6 +125,8 @@ void main() {
       expect(poi.usageType, isNull);
       expect(poi.statusType, isNull);
       expect(poi.usageCost, isNull);
+      expect(poi.statusTypeId, isNull);
+      expect(poi.submissionStatusTypeId, isNull);
       expect(poi.datePlanned, isNull);
       expect(poi.addressInfo.town, isNull);
       expect(poi.addressInfo.title, 'Example Roadside Charger');
